@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <title>Categories</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/about.css">
+    <script src="/js/image-protection.js"></script>
+
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+        integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"
+        integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6"
+        crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
+        integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
+        onload="renderMathInElement(document.body);"></script>
+</head>
+
+<body class="dark">
+    <header>
+    <div class="header-content">
+        <div class="logo">
+            <a href="/">YoshiRepo</a>
+        </div>
+        <div class="nav-links">
+            <a href="/about">Sobre</a>
+            <a href="/posts">Posts</a>
+
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle-checkbox">
+                    <span class="slider round">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <path
+                                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                            </path>
+                        </svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <main>
+        
+<nav>
+    <ul>
+        <li><a href="/posts/">Posts</a></li>
+        <li><a href="/categories/">Categorias</a></li>
+        <li><a href="/tags/">Tags</a></li>
+
+        <li><a href="/authors/">Tags</a></li>
+    </ul>
+</nav>
+
+<h1>Todas as páginas</h1>
+<ul>
+    
+    <li><a href="/">Blog Yoshi</a> (home)</li>
+    
+    <li><a href="/posts/teste2/">Fundamentos da Imagem Digital</a> (page)</li>
+    
+    <li><a href="/posts/">Posts</a> (section)</li>
+    
+    <li><a href="/tags/processamento-digital-de-imagem/">Processamento Digital De Imagem</a> (term)</li>
+    
+    <li><a href="/tags/">Tags</a> (taxonomy)</li>
+    
+    <li><a href="/posts/teste/">Introdução Processamento Digital de Imagens</a> (page)</li>
+    
+    <li><a href="/tags/processamento-digital-de-imagens/">Processamento Digital De Imagens</a> (term)</li>
+    
+    <li><a href="/about/">Sobre</a> (page)</li>
+    
+    <li><a href="/authors/">Authors</a> (taxonomy)</li>
+    
+    <li><a href="/categories/">Categories</a> (taxonomy)</li>
+    
+</ul>
+
+<h2>Categories</h2>
+
+
+<p>Nenhum conteúdo encontrado.</p>
+
+
+
+    </main>
+
+    <footer>
+    <div class="footer-content">
+        <p>&copy; 2025 Meu Site</p>
+    </div>
+</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggle = document.getElementById('theme-toggle-checkbox');
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.className = 'light';
+                themeToggle.checked = false;
+            } else {
+                document.body.className = 'dark';
+                themeToggle.checked = true;
+            }
+
+            themeToggle.addEventListener('change', function () {
+                if (this.checked) {
+                    document.body.className = 'dark';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.className = 'light';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false },
+                    { left: "\\[", right: "\\]", display: true }
+                ],
+                throwOnError: false
+            });
+        });
+    </script>
+</body>
+
+</html>

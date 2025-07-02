@@ -1,0 +1,35 @@
+{{ define "main" }}
+<div class="taxonomy-nav">
+    <ul class="taxonomy-links">
+        <li><a href="/posts/">Posts</a></li>
+        <li><a href="/tags/">Tags</a></li>
+    </ul>
+</div>
+
+<div class="page-header">
+    <h2 class="page-title">{{ .Title }}</h2>
+</div>
+
+{{ if .Pages }}
+<div class="content-grid">
+    {{ range .Pages }}
+    <article class="content-item">
+        <div class="content-meta">
+            <time class="content-date">{{ .Date.Format "02/01/2006" }}</time>
+        </div>
+        <h3 class="content-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h3>
+        {{ with .Summary }}
+        <p class="content-excerpt">{{ . | truncate 120 }}</p>
+        {{ end }}
+    </article>
+    {{ end }}
+</div>
+{{ else }}
+<div class="empty-state">
+    <p>Nenhum conteúdo encontrado.</p>
+</div>
+{{ end }}
+
+{{ end }}

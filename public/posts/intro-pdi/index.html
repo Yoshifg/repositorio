@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <title>Introdução Processamento Digital de Imagens</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/about.css">
+    <script src="/js/image-protection.js"></script>
+
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+        integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"
+        integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6"
+        crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
+        integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
+        onload="renderMathInElement(document.body);"></script>
+</head>
+
+<body class="dark">
+    <header>
+    <div class="header-content">
+        <div class="logo">
+            <a href="/">YoshiRepo</a>
+        </div>
+        <div class="nav-links">
+            <a href="/about">Sobre</a>
+            <a href="/posts">Posts</a>
+
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle-checkbox">
+                    <span class="slider round">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <path
+                                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                            </path>
+                        </svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <main>
+        
+<article>
+    <h2>Introdução Processamento Digital de Imagens</h2>
+    <p><small>11/06/2025</small></p>
+    <p>Resumo do conteúdo ministrado pelo Professor Dr. Franklin Cẽsdar Flores na disciplina de Processamento Digital de Imagens da Universidade Estadual de Maringá</p>
+<hr>
+<h3 id="roteiro-da-apresentação"><strong>Roteiro da Apresentação</strong></h3>
+<ul>
+<li>Imagens Digitais</li>
+<li>Processamento Digital de Imagens</li>
+<li>Aplicações em Processamento Digital de Imagens</li>
+</ul>
+<hr>
+<h3 id="1-imagens-digitais"><strong>1. Imagens Digitais</strong></h3>
+<p>Uma imagem é definida como uma representação gráfica, plástica ou fotográfica de um modelo físico. Matematicamente, pode ser descrita como uma função $f(x)$, onde $x$ é uma coordenada espacial. A amplitude ou valor de $f$ em qualquer coordenada $x$ é conhecida como a intensidade ou nível de cinza da imagem naquele ponto.</p>
+<p>Para uma imagem bidimensional, a função é representada como:
+$f:\mathbb{R}\times\mathbb{R}\rightarrow\mathbb{R}_{+}$</p>
+<p>Quando tanto as coordenadas espaciais ($x$) quanto os valores de intensidade ($f(x)$) são finitos e discretos, a imagem é chamada de <strong>imagem digital</strong>.</p>
+<p>Uma imagem digital é, portanto, formada por um número finito de elementos, cada um com uma localização e um valor específicos. Esses elementos são conhecidos por vários nomes, como elementos pictóricos, elementos de imagem, &ldquo;pels&rdquo; e <strong>pixels</strong>, sendo &ldquo;pixel&rdquo; o termo mais comum.</p>
+<p><strong>Fontes de Imagens:</strong>
+As imagens podem ser obtidas a partir de diversas fontes, incluindo:</p>
+<ul>
+<li><strong>Espectro Eletromagnético:</strong> É a principal fonte de energia para a formação de imagens.
+<ul>
+<li>Raios gama (raios-$\gamma$)</li>
+<li>Raios X</li>
+<li>Banda ultravioleta</li>
+<li>Espectro visível</li>
+<li>Banda infravermelha</li>
+<li>Banda de micro-ondas</li>
+<li>Banda de rádio</li>
+</ul>
+</li>
+<li><strong>Acústica:</strong> Por exemplo, o ultrassom.</li>
+<li><strong>Eletrônica:</strong> Como na microscopia eletrônica.</li>
+<li><strong>Sintética:</strong> Imagens geradas por computador.</li>
+</ul>
+<hr>
+<h3 id="2-processamento-digital-de-imagens-pdi"><strong>2. Processamento Digital de Imagens (PDI)</strong></h3>
+<p>O Processamento Digital de Imagens (PDI) refere-se ao processamento de imagens digitais utilizando um computador digital.</p>
+<p>É importante notar que não há um consenso claro sobre os limites entre o PDI e áreas correlatas como a <strong>análise de imagens</strong> e a <strong>visão computacional</strong>.</p>
+<ul>
+<li><strong>Análise de Imagens:</strong> Situa-se como um campo intermediário entre o PDI e a visão computacional.</li>
+<li><strong>Visão Computacional:</strong> É um campo mais amplo que visa emular a visão humana, permitindo que computadores aprendam e façam inferências a partir de informações visuais.</li>
+</ul>
+<p><strong>Níveis de Processos em PDI e Visão Computacional:</strong></p>
+<ol>
+<li>
+<p><strong>Processos de Nível Baixo:</strong> Envolvem operações primitivas onde tanto a entrada quanto a saída são imagens. Exemplos incluem:</p>
+<ul>
+<li>Pré-processamento para redução de ruído</li>
+<li>Realce de contraste</li>
+<li>Aguçamento (sharpening) de imagens</li>
+</ul>
+</li>
+<li>
+<p><strong>Processos de Nível Médio:</strong> As entradas são geralmente imagens, mas as saídas são atributos extraídos delas. Exemplos de tarefas:</p>
+<ul>
+<li><strong>Segmentação:</strong> Divisão de uma imagem em regiões ou objetos.</li>
+<li>Descrição de objetos de forma adequada para processamento.</li>
+<li>Classificação e reconhecimento de objetos individuais.</li>
+</ul>
+</li>
+<li>
+<p><strong>Processos de Nível Alto:</strong> Envolvem a &ldquo;interpretação&rdquo; de um conjunto de objetos já reconhecidos, o que se relaciona com a análise de imagens.</p>
+</li>
+</ol>
+<hr>
+<h3 id="3-aplicações-de-pdi"><strong>3. Aplicações de PDI</strong></h3>
+<p>O Processamento Digital de Imagens possui uma vasta gama de aplicações práticas, tais como:</p>
+<ul>
+<li>Análise de documentos</li>
+<li>Análise de materiais</li>
+<li>Controle de qualidade</li>
+<li>Internet</li>
+<li>Medicina</li>
+<li>Monitoramento de ambientes</li>
+<li>Reconhecimento Ótico de Caracteres (OCR)</li>
+<li>Robótica</li>
+<li>Sensoriamento remoto</li>
+<li>Sistemas de identificação pessoal</li>
+<li>Vídeo digital</li>
+</ul>
+
+</article>
+
+    </main>
+
+    <footer>
+    <div class="footer-content">
+        <p>&copy; 2025 Meu Site</p>
+    </div>
+</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggle = document.getElementById('theme-toggle-checkbox');
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.className = 'light';
+                themeToggle.checked = false;
+            } else {
+                document.body.className = 'dark';
+                themeToggle.checked = true;
+            }
+
+            themeToggle.addEventListener('change', function () {
+                if (this.checked) {
+                    document.body.className = 'dark';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.className = 'light';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false },
+                    { left: "\\[", right: "\\]", display: true }
+                ],
+                throwOnError: false
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+/* Adicione isto ao seu arquivo CSS (provavelmente /assets/css/style.css ou similar) */
+.profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+    margin-top: 2rem;
+}
+
+.profile img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.social-links {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .profile img {
+        width: 150px;
+        height: 150px;
+    }
+}

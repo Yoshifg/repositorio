@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=45317&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <title>Filtros de Processamento Digital de Imagens</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/about.css">
+    <script src="/js/image-protection.js"></script>
+
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+        integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"
+        integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6"
+        crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
+        integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
+        onload="renderMathInElement(document.body);"></script>
+</head>
+
+<body class="dark">
+    <header>
+    <div class="header-content">
+        <div class="logo">
+            <a href="/">YoshiRepo</a>
+        </div>
+        <div class="nav-links">
+            <a href="/about">Sobre</a>
+            <a href="/posts">Posts</a>
+
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle-checkbox">
+                    <span class="slider round">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <path
+                                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                            </path>
+                        </svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <main>
+        
+<article>
+    <h2>Filtros de Processamento Digital de Imagens</h2>
+    <p><small>02/07/2025</small></p>
+    <div class="pdi-container">
+    <div class="image-container">
+        <canvas id="imageCanvas" width="500" height="500"></canvas>
+    </div>
+<pre><code>&lt;div class=&quot;controls&quot;&gt;
+    &lt;h3&gt;Filtros Disponíveis:&lt;/h3&gt;
+    &lt;button onclick=&quot;applyFilter('original')&quot;&gt;Original&lt;/button&gt;
+    &lt;button onclick=&quot;applyFilter('grayscale')&quot;&gt;Escala de Cinza&lt;/button&gt;
+    &lt;button onclick=&quot;applyFilter('blur')&quot;&gt;Blur (Desfoque)&lt;/button&gt;
+    &lt;button onclick=&quot;applyFilter('sharpen')&quot;&gt;Sharpen (Aguçamento)&lt;/button&gt;
+    &lt;button onclick=&quot;applyFilter('edge')&quot;&gt;Detecção de Bordas&lt;/button&gt;
+    &lt;button onclick=&quot;applyFilter('emboss')&quot;&gt;Emboss (Relevo)&lt;/button&gt;
+    
+    &lt;div class=&quot;slider-container&quot;&gt;
+        &lt;label for=&quot;intensity&quot;&gt;Intensidade:&lt;/label&gt;
+        &lt;input type=&quot;range&quot; id=&quot;intensity&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;50&quot;&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+<script>
+const canvas = document.getElementById('imageCanvas');
+const ctx = canvas.getContext('2d');
+let originalImageData;
+
+// Carregar imagem inicial
+const img = new Image();
+img.onload = function() {
+    canvas.width = img.width;
+    canvas.height = img.height;
+    ctx.drawImage(img, 0, 0);
+    originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+};
+img.src = '/images/sample-image.jpg'; // Coloque sua imagem aqui
+
+function applyFilter(filterType) {
+    if (!originalImageData) return;
+    
+    const imageData = ctx.createImageData(originalImageData);
+    const data = imageData.data;
+    const original = originalImageData.data;
+    
+    switch(filterType) {
+        case 'original':
+            ctx.putImageData(originalImageData, 0, 0);
+            return;
+            
+        case 'grayscale':
+            for (let i = 0; i < data.length; i += 4) {
+                const gray = original[i] * 0.299 + original[i + 1] * 0.587 + original[i + 2] * 0.114;
+                data[i] = gray;     // R
+                data[i + 1] = gray; // G
+                data[i + 2] = gray; // B
+                data[i + 3] = original[i + 3]; // A
+            }
+            break;
+            
+        case 'blur':
+            applyConvolution(imageData, [
+                1/9, 1/9, 1/9,
+                1/9, 1/9, 1/9,
+                1/9, 1/9, 1/9
+            ]);
+            break;
+            
+        case 'sharpen':
+            applyConvolution(imageData, [
+                0, -1, 0,
+                -1, 5, -1,
+                0, -1, 0
+            ]);
+            break;
+            
+        case 'edge':
+            applyConvolution(imageData, [
+                -1, -1, -1,
+                -1, 8, -1,
+                -1, -1, -1
+            ]);
+            break;
+            
+        case 'emboss':
+            applyConvolution(imageData, [
+                -2, -1, 0,
+                -1, 1, 1,
+                0, 1, 2
+            ]);
+            break;
+    }
+    
+    ctx.putImageData(imageData, 0, 0);
+}
+
+function applyConvolution(imageData, kernel) {
+    const data = imageData.data;
+    const width = imageData.width;
+    const height = imageData.height;
+    const original = new Uint8ClampedArray(data);
+    
+    for (let y = 1; y < height - 1; y++) {
+        for (let x = 1; x < width - 1; x++) {
+            for (let c = 0; c < 3; c++) {
+                let sum = 0;
+                for (let ky = -1; ky <= 1; ky++) {
+                    for (let kx = -1; kx <= 1; kx++) {
+                        const px = (y + ky) * width + (x + kx);
+                        sum += original[px * 4 + c] * kernel[(ky + 1) * 3 + (kx + 1)];
+                    }
+                }
+                const px = y * width + x;
+                data[px * 4 + c] = Math.max(0, Math.min(255, sum));
+            }
+        }
+    }
+}
+</script>
+<style>
+.pdi-container {
+    display: flex;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.image-container {
+    flex: 1;
+}
+
+.controls {
+    flex: 0 0 250px;
+}
+
+.controls button {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    background: #007acc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: #005f99;
+}
+
+.slider-container {
+    margin-top: 1rem;
+}
+
+#imageCanvas {
+    border: 1px solid #ccc;
+    max-width: 100%;
+}
+</style>
+</article>
+
+
+<nav class="post-navigation">
+    <div class="nav-links">
+        
+        <div class="nav-previous">
+            <a href="http://localhost:45317/posts/pdi/fund-img-dig-pdi/" rel="prev">
+                <span class="nav-arrow">←</span>
+                <span class="nav-text">Fundamentos da Imagem Digital</span>
+            </a>
+        </div>
+        
+
+        
+    </div>
+</nav>
+
+    </main>
+
+    <footer>
+    <div class="footer-content">
+        <p>&copy; 2025 Meu Site</p>
+    </div>
+</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggle = document.getElementById('theme-toggle-checkbox');
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.className = 'light';
+                themeToggle.checked = false;
+            } else {
+                document.body.className = 'dark';
+                themeToggle.checked = true;
+            }
+
+            themeToggle.addEventListener('change', function () {
+                if (this.checked) {
+                    document.body.className = 'dark';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.className = 'light';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false },
+                    { left: "\\[", right: "\\]", display: true }
+                ],
+                throwOnError: false
+            });
+        });
+    </script>
+</body>
+
+</html>

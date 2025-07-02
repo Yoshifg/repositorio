@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <title>Fundamentos da Imagem Digital</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/about.css">
+    <script src="/js/image-protection.js"></script>
+
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+        integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"
+        integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6"
+        crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
+        integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
+        onload="renderMathInElement(document.body);"></script>
+</head>
+
+<body class="dark">
+    <header>
+    <div class="header-content">
+        <div class="logo">
+            <a href="/">YoshiRepo</a>
+        </div>
+        <div class="nav-links">
+            <a href="/about">Sobre</a>
+            <a href="/posts">Posts</a>
+
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle-checkbox">
+                    <span class="slider round">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <path
+                                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                            </path>
+                        </svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <main>
+        
+<article>
+    <h2>Fundamentos da Imagem Digital</h2>
+    <p><small>19/06/2025</small></p>
+    <p>A apresentação &ldquo;Fundamentos da Imagem Digital&rdquo; pelo Prof. Dr. Franklin César Flores aborda conceitos essenciais no processamento digital de imagens, desde a biologia da visão humana até a representação e relações entre pixels em imagens digitais.</p>
+<p>Aqui estão os principais conceitos resumidos:</p>
+<ul>
+<li>
+<p><strong>A Visão Humana</strong>:</p>
+<ul>
+<li>O olho humano é revestido por três membranas: <strong>córnea e esclera</strong>, <strong>coróide</strong>, e a <strong>retina</strong>. A retina é a membrana mais interna e atua como o plano-imagem onde a luz forma a imagem, similar a um filme fotográfico.</li>
+<li>A visão é possível pela distribuição de dois tipos de receptores de luz na retina:
+<ul>
+<li><strong>Cones</strong>: Cerca de 6 a 7 milhões por olho, concentram-se na <strong>fóvea</strong> (porção central da retina) e são muito sensíveis à cor. Existem três categorias de cones sensíveis à luz vermelha (65%), verde (33%) e azul (2%). Eles permitem a <strong>maior distinção de detalhes</strong> (visão fotópica ou de luz clara) pois cada cone está conectado à sua própria terminação nervosa.</li>
+<li><strong>Bastonetes</strong>: Cerca de 75 a 150 milhões por olho, amplamente distribuídos na retina, fornecem uma imagem geral do campo de visão com <strong>redução de detalhes</strong>. Não estão envolvidos na visualização de cores, mas são sensíveis a baixos níveis de iluminação (visão escotópica).</li>
+</ul>
+</li>
+<li>A fóvea, com cerca de 1,5 mm de diâmetro, tem uma densidade de aproximadamente 150.000 cones por mm², totalizando cerca de 337.000 cones na região de maior acuidade visual. A percepção visual ocorre pela excitação desses receptores que transformam energia radiante em impulsos elétricos, decodificados pelo cérebro.</li>
+</ul>
+</li>
+<li>
+<p><strong>Sensores e Aquisição de Imagens</strong>:</p>
+<ul>
+<li>Sensores convertem energia luminosa em imagens digitais. A energia recebida é transformada em tensão, que é então digitalizada.</li>
+<li>Os três principais arranjos de sensores são:
+<ul>
+<li><strong>Um único sensor</strong>: Como o fotodiodo, utilizado na aquisição de imagens bidimensionais.</li>
+<li><strong>Sensores de linha</strong>: Adquirem imagens em uma direção, e o movimento perpendicular gera a imagem na outra direção. São usados em configurações em anel para imagens médicas e industriais, como em Tomografia Axial Computadorizada (raios X), Ressonância Magnética (rádio) e Tomografia por Emissão de Prótons (raios gama).</li>
+<li><strong>Sensores de área (matricial)</strong>: Predominantemente encontrados em câmeras digitais, com o sensor CCD (charge-coupled device) sendo um tipo comum.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Formação de Imagem</strong>:</p>
+<ul>
+<li>Uma imagem é definida como uma função <code>f(x)</code>, onde <code>x</code> é uma coordenada espacial, e sua amplitude é proporcional à energia irradiada.</li>
+<li>A função <code>f(x)</code> é caracterizada por dois componentes: a <strong>iluminação</strong> (<code>i(x)</code>, quantidade de luz que incide na cena) e a <strong>refletância</strong> (<code>r(x)</code>, quantidade de luz refletida pelos objetos).</li>
+<li>A imagem é o <strong>produto dessas funções</strong>: <code>f(x) = i(x) * r(x)</code>. A iluminação <code>i(x)</code> é não nula e finita (<code>0 &lt; i(x) &lt; ∞</code>), enquanto a refletância <code>r(x)</code> varia de 0 (absorção total) a 1 (refletância total).</li>
+<li>O valor de <code>f(x)</code> é a <strong>intensidade</strong> ou <strong>nível de cinza</strong>. A faixa de valores de <code>f(x)</code> é <code>Lmin ≤ f(x) ≤ Lmax</code>. O intervalo <code>[Lmin, Lmax]</code> é conhecido como <strong>escala de cinza</strong> e é comumente deslocado para <code>[0, L-1]</code>, onde 0 é preto e <code>L-1</code> é branco, com valores intermediários sendo tons de cinza.</li>
+</ul>
+</li>
+<li>
+<p><strong>Imagem Digital</strong>:</p>
+<ul>
+<li>Uma imagem contínua é uma função <code>f: ℝⁿ → ℝᵐ</code>, com domínio espacial (<code>ℝⁿ</code>) e contradomínio de cor (<code>ℝᵐ</code>).</li>
+<li>Uma imagem discreta é uma função <code>f: ℤⁿ → ℤᵐ</code>. Uma <strong>imagem digital</strong> é uma imagem onde os valores de domínio e contradomínio são <strong>finitos e discretos</strong>. Imagens contínuas precisam ser discretizadas (digitalizadas).</li>
+<li>Exemplos de imagens digitais em relação ao domínio (<code>n</code>):
+<ul>
+<li><strong>Unidimensional (1D)</strong>: <code>n = 1</code>.</li>
+<li><strong>Bidimensional (2D)</strong>: <code>n = 2</code>.</li>
+<li><strong>Tridimensional (3D)</strong>: <code>n = 3</code> (elementos são chamados de <strong>Voxel</strong>).</li>
+<li><strong>Vídeo Digital (2D + 1t)</strong>: <code>n = 2</code> para espaço e <code>1</code> para tempo. Uma imagem 2D em um instante <code>t</code> é chamada de <strong>quadro</strong> (ou frame).</li>
+</ul>
+</li>
+<li>Exemplos de imagens digitais em relação ao contradomínio (<code>m</code>):
+<ul>
+<li><strong>Imagem em tons de cinza</strong>: <code>m = 1</code>.</li>
+<li><strong>Imagem binária</strong>: Caso particular de imagem em tons de cinza, <code>m = 1</code>.</li>
+<li><strong>Imagem multiespectral/colorida</strong>: <code>m = 3</code> para espaços de cor. Imagens multiespectrais podem ter <code>m</code> maior, como 10 para o Solar Dynamics Observatory.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Amostragem e Quantização</strong>:</p>
+<ul>
+<li>A conversão de uma imagem contínua para o formato digital envolve dois processos:
+<ul>
+<li><strong>Amostragem</strong>: Digitalização do domínio espacial em uma matriz <code>n</code>-dimensional. Uma imagem 2D pode ser representada por uma matriz <code>M x N</code>.</li>
+<li><strong>Quantização</strong>: Digitalização dos valores de amplitude (intensidade). Os níveis de intensidade geralmente são uma <strong>potência inteira de 2</strong> (<code>L = 2^k</code>). Imagens com <code>2^k</code> níveis de cinza são chamadas de <strong>imagens de k bits</strong>. O número de bits <code>b</code> necessários para armazenar uma imagem digitalizada de dimensões <code>M x N</code> com <code>k</code> bits por pixel é <code>b = M × N × k</code>.</li>
+</ul>
+</li>
+<li><strong>Resolução Espacial</strong>: Medida do menor detalhe discernível na imagem, expressa em unidades espaciais como <strong>Pixels Por Polegada (PPI)</strong> ou <strong>Dots Per Inch (DPI)</strong>. Exemplos incluem resoluções de mídia como Full HD (1920x1080) e 4K (3840x2160).</li>
+<li><strong>Resolução de Intensidade</strong>: A menor variação discernível de nível de intensidade. O número de bits <code>k</code> utilizado para quantizar os valores de intensidade denota esta resolução. <strong>8 bits (0-255)</strong> é o uso mais comum, mas <strong>16 bits (0-65535)</strong> também é utilizado.</li>
+</ul>
+</li>
+<li>
+<p><strong>Relações entre Pixels</strong>:</p>
+<ul>
+<li><strong>Vizinhança</strong>: Define relações entre pixels considerando uma grade de pontos. Exemplos em 2D incluem <strong>vizinhança-4</strong> (horizontal e vertical) e <strong>vizinhança-8</strong> (inclui diagonais). Em 3D (voxels), existem <strong>vizinhança-6</strong> e <strong>vizinhança-26</strong>.</li>
+<li><strong>Adjacência</strong>: Definida pela vizinhança e por um conjunto <code>V</code> de valores de intensidade. Dois pixels <code>p</code> e <code>q</code> são adjacentes se ambos têm valores de intensidade em <code>V</code> e <code>q</code> pertence à vizinhança de <code>p</code>.</li>
+<li><strong>Caminho</strong>: Uma sequência de pixels distintos adjacentes de um pixel <code>p</code> a um pixel <code>q</code>.</li>
+<li><strong>Componente Conexa</strong>: Um subconjunto de pixels onde existe um caminho entre qualquer par de pixels dentro do subconjunto.</li>
+<li><strong>Fronteira</strong>: O conjunto de pontos de uma componente conexa que são adjacentes ao seu complemento (também chamado de borda ou contorno).</li>
+<li><strong>Frente (foreground) e Fundo (background)</strong>: A frente da imagem é o conjunto de componentes conexas que não tocam as laterais da imagem. O complemento deste conjunto define o fundo. Um <strong>buraco</strong> é uma região de fundo que não está conectada às laterais da imagem.</li>
+<li><strong>Medidas de Distância</strong>: Funções que quantificam a distância entre dois pixels <code>p</code> e <code>q</code>. As principais são:
+<ul>
+<li><strong>Distância Euclidiana</strong>: <code>De(p, q) = sqrt((x-s)^2 + (y-t)^2)</code>.</li>
+<li><strong>Distância Quarteirão (City block, Manhattan)</strong>: <code>D4(p, q) = |x-s| + |y-t|</code>.</li>
+<li><strong>Distância Chessboard</strong>: <code>D8(p, q) = max(|x-s|, |y-t|)</code>.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</article>
+
+    </main>
+
+    <footer>
+    <div class="footer-content">
+        <p>&copy; 2025 Meu Site</p>
+    </div>
+</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggle = document.getElementById('theme-toggle-checkbox');
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.className = 'light';
+                themeToggle.checked = false;
+            } else {
+                document.body.className = 'dark';
+                themeToggle.checked = true;
+            }
+
+            themeToggle.addEventListener('change', function () {
+                if (this.checked) {
+                    document.body.className = 'dark';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.className = 'light';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false },
+                    { left: "\\[", right: "\\]", display: true }
+                ],
+                throwOnError: false
+            });
+        });
+    </script>
+</body>
+
+</html>

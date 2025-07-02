@@ -1,0 +1,240 @@
+/* Variáveis e configurações básicas */
+:root {
+    --black-wash: #0D0D0D;
+    --thousand-suns-blue: #05DBF2;
+    --blue-atoll: #04B2D9;
+    --swimmer: #0A8CBF;
+    --greek-blue: #0F5FA6;
+    --bleached-silk: #F2F2F2;
+}
+
+/* Reset e configurações globais */
+* {
+    box-sizing: border-box;
+}
+
+/* Estilos do corpo */
+body {
+    background: var(--black-wash);
+    color: var(--bleached-silk);
+}
+
+body.light {
+    background: var(--bleached-silk);
+    color: var(--black-wash);
+}
+
+/* Componente: Layout principal */
+main {
+    min-height: 100vh;
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 4rem;
+}
+
+/* Componente: Header */
+header {
+    width: 100%;
+    background-color: var(--black-wash);
+    box-shadow: 0 1px 1px rgba(200, 200, 200, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+header a {
+    color: var(--swimmer);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+header a:hover {
+    color: var(--blue-atoll);
+    text-decoration: none;
+}
+
+body.light header {
+    background-color: var(--bleached-silk);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Componente: Theme Toggle */
+#theme-toggle {
+    cursor: pointer;
+    border: none;
+    background: #444;
+    color: white;
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+}
+
+body.light #theme-toggle {
+    background: #ccc;
+    color: black;
+}
+
+/* Componente: Footer */
+footer {
+    width: 100%;
+    background-color: var(--black-wash);
+    padding: 2rem 0;
+    margin-top: 2rem;
+}
+
+.footer-content {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+body.light footer {
+    background-color: var(--bleached-silk);
+    border-top: 1px solid #eaeaea;
+}
+
+
+/* Theme Switch Styling */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 28px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    z-index: 2;
+}
+
+input:checked+.slider {
+    background-color: #2a4365;
+}
+
+input:checked+.slider:before {
+    transform: translateX(32px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+.sun-icon {
+    color: #f6ad55;
+    margin-right: auto;
+}
+
+.moon-icon {
+    color: #e2e8f0;
+    margin-left: auto;
+}
+
+/* Estilo para o contêiner principal de posts */
+.posts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+/* Estilo para cada item de post */
+.post-item {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para o título do post */
+.post-title {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.post-title a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.post-title a:hover {
+    color: #0066cc;
+    text-decoration: underline;
+}
+
+/* Estilo para a data do post */
+.post-date {
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .posts-container {
+        grid-template-columns: 1fr;
+    }
+}

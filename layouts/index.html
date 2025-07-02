@@ -1,0 +1,18 @@
+{{ define "main" }}
+<h1>Bem-vindo ao {{ .Site.Title }}</h1>
+
+<h2>Posts Recentes</h2>
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ if $posts }}
+<div class="content-grid">
+    {{ range $posts }}
+    <div class="content-item">
+        <div class="content-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+        <div class="content-date">{{ .Date.Format "02/01/2006" }}</div>
+    </div>
+    {{ end }}
+</div>
+{{ else }}
+<p>Nenhum conteúdo encontrado.</p>
+{{ end }}
+{{ end }}

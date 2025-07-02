@@ -1,0 +1,30 @@
+{{ define "main" }}
+<article>
+    <h2>{{ .Title }}</h2>
+    <p><small>{{ .Date.Format "02/01/2006" }}</small></p>
+    {{ .Content }}
+</article>
+
+<!-- Navegação entre posts -->
+<nav class="post-navigation">
+    <div class="nav-links">
+        {{ if .PrevInSection }}
+        <div class="nav-previous">
+            <a href="{{ .PrevInSection.Permalink }}" rel="prev">
+                <span class="nav-arrow">←</span>
+                <span class="nav-text">{{ .PrevInSection.Title }}</span>
+            </a>
+        </div>
+        {{ end }}
+
+        {{ if .NextInSection }}
+        <div class="nav-next">
+            <a href="{{ .NextInSection.Permalink }}" rel="next">
+                <span class="nav-text">{{ .NextInSection.Title }}</span>
+                <span class="nav-arrow">→</span>
+            </a>
+        </div>
+        {{ end }}
+    </div>
+</nav>
+{{ end }}
