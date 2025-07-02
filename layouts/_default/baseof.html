@@ -6,7 +6,7 @@
     <title>{{ block "title" . }}{{ .Title }}{{ end }}</title>
     <link rel="stylesheet" href="{{ "css/main.css" | absURL}}">
     <link rel="stylesheet" href="{{ "css/about.css" | absURL}}">
-    <script src="{{ "js/image-protection.js" | absURL }}"></script>
+    <script src="{{ .Site.BaseURL }}js/image-protection.js"></script>
 
     <!-- KaTeX extension -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
