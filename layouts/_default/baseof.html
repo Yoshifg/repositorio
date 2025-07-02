@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ block "title" . }}{{ .Title }}{{ end }}</title>
-    <link rel="stylesheet" href="{{ "css/main.css" | absURL}}">
-    <link rel="stylesheet" href="{{ "css/about.css" | absURL}}">
+    <link rel="stylesheet" href="{{ .Site.BaseURL }}css/main.css">
+    <link rel="stylesheet" href="{{ .Site.BaseURL }}css/about.css">
     <script src="{{ .Site.BaseURL }}js/image-protection.js"></script>
 
     <!-- KaTeX extension -->
