@@ -1,11 +1,11 @@
 <header>
     <div class="header-content">
         <div class="logo">
-            <a href="{{ "/" | absURL }}">YoshiRepo</a>
+            <a href="{{ .Site.BaseURL }}">YoshiRepo</a>
         </div>
         <div class="nav-links">
-            <a href="{{ "/about" | absURL }}">Sobre</a>
-            <a href="{{ "/posts" | absURL }}">Posts</a>
+            <a href="{{ .Site.BaseURL }}about">Sobre</a>
+            <a href="{{ .Site.BaseURL }}posts">Posts</a>
 
             <div class="theme-switch-wrapper">
                 <label class="theme-switch">
