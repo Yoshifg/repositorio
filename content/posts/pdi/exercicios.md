@@ -4,37 +4,35 @@ draft = false
 title = 'Resolução de Exercícios sobre PDI'
 tags = 'Processamento Digital de Imagens'
 +++
-### 1. Considere a função 1D $f$ e o elemento estruturante $B$, dados por:
+### 1. Descreva o sistema de cor RGB, considerando a representação das imagens em profundidade de 24-bits
 
-|   | 0  | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  |
-|---|----|----|----|----|----|----|----|----|----|
-| f | 18 | 76 | 92 | 13 | 50 | 97 | 66 | 54 | 27 |
+O sistema de cor **RGB** (Red, Green, Blue) é um modelo aditivo de representação de cores baseado na combinação de três componentes primárias: vermelho, verde e azul.
 
-e 
+#### Características do RGB em 24-bits
 
-|   | -1 | 0 | 1 |
-|---|----|---|---|
-| B | -  | - | - |
+Em uma representação de **24-bits**, cada pixel é composto por:
 
-Calcule passo-a-passo a **abertura morfológica** de $f$ pelo elemento estruturante B
+| Componente | Bits | Faixa de Valores | Total de Cores |
+|:-----------|:----:|:----------------:|:--------------:|
+| Red (R)    | 8    | 0 - 255          | 256            |
+| Green (G)  | 8    | 0 - 255          | 256            |
+| Blue (B)   | 8    | 0 - 255          | 256            |
+| **Total**  | **24** | **(0,0,0) - (255,255,255)** | **16.777.216** |
 
-#### Abertura morfológica de f por B
+#### Representação na Memória
 
-1. **Erosão**
-   - (f ⊖ B)(1) = min(18,76,92) = 18
-   - (f ⊖ B)(2) = min(76,92,13) = 13
-   - (f ⊖ B)(3) = min(92,13,50) = 13
-   - (f ⊖ B)(4) = min(13,50,97) = 13
-   - (f ⊖ B)(5) = min(50,97,66) = 50
-   - (f ⊖ B)(6) = min(97,66,54) = 54
-   - (f ⊖ B)(7) = min(66,54,27) = 27
+Cada pixel ocupa **3 bytes** na memória:
+- **Byte 1**: Componente vermelha (R)
+- **Byte 2**: Componente verde (G) 
+- **Byte 3**: Componente azul (B)
 
-2. **Dilatação**
-   - ((f ⊖ B) ⊕ B)(2) = max(18,13,13) = 18
-   - ((f ⊖ B) ⊕ B)(3) = max(13,13,13) = 13
-   - ((f ⊖ B) ⊕ B)(4) = max(13,13,50) = 50
-   - ((f ⊖ B) ⊕ B)(5) = max(13,50,54) = 54
-   - ((f ⊖ B) ⊕ B)(6) = max(50,54,27) = 54
+#### Exemplos de Cores
 
-# Resultado final da abertura:
-(2:18), (3:13), (4:50), (5:54), (6:54)
+| Cor      | R   | G   | B   | Representação Hexadecimal |
+|:---------|:---:|:---:|:---:|:------------------------:|
+| Preto    | 0   | 0   | 0   | #000000                  |
+| Branco   | 255 | 255 | 255 | #FFFFFF                  |
+| Vermelho | 255 | 0   | 0   | #FF0000                  |
+| Verde    | 0   | 255 | 0   | #00FF00                  |
+| Azul     | 0   | 0   | 255 | #0000FF                  |
+| Amarelo  | 255 | 255 | 0   | #FFFF00                  |
