@@ -1,5 +1,5 @@
 +++
-date = '2025-06-24T10:56:44-03:00'
+date = '2025-07-02T10:56:44-03:00'
 draft = false
 title = 'Resolução de Exercícios sobre PDI'
 tags = 'Processamento Digital de Imagens'
