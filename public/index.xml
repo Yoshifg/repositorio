@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Repositório Yoshi</title>
+    <link>http://localhost:1313/repositorio/</link>
+    <description>Recent content on Repositório Yoshi</description>
+    <generator>Hugo</generator>
+    <language>pt-br</language>
+    <lastBuildDate>Tue, 24 Jun 2025 10:56:44 -0300</lastBuildDate>
+    <atom:link href="http://localhost:1313/repositorio/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Realce: Transformações de Intensidade</title>
+      <link>http://localhost:1313/repositorio/posts/pdi/realce-transf-intensidade/</link>
+      <pubDate>Tue, 24 Jun 2025 10:56:44 -0300</pubDate>
+      <guid>http://localhost:1313/repositorio/posts/pdi/realce-transf-intensidade/</guid>
+      <description>&lt;p&gt;Resumo do conteúdo da apresentação &amp;ldquo;Fundamentos da Imagem Digital&amp;rdquo; ministrado pelo Professor Dr. Franklin César Flores sobre conceitos essenciais no processamento digital de imagens, desde a biologia da visão humana até a representação e relações entre pixels em imagens digitais.&lt;/p&gt;&#xA;&lt;p&gt;O realce de imagens é um conjunto de técnicas fundamentais no processamento digital de imagens (PDI) cujo objetivo é manipular uma imagem para torná-la mais adequada a uma aplicação específica. Seja para melhorar a visualização para um observador humano ou para pré-processar a imagem para uma etapa subsequente, como detecção de objetos, as transformações de intensidade são o ponto de partida mais poderoso e intuitivo.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Resolução de Exercícios sobre PDI</title>
+      <link>http://localhost:1313/repositorio/posts/pdi/exercicios/</link>
+      <pubDate>Tue, 24 Jun 2025 10:56:44 -0300</pubDate>
+      <guid>http://localhost:1313/repositorio/posts/pdi/exercicios/</guid>
+      <description>&lt;h3 id=&#34;1-considere-a-função-1d-f-e-o-elemento-estruturante-b-dados-por&#34;&gt;1. Considere a função 1D $f$ e o elemento estruturante $B$, dados por:&lt;/h3&gt;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;&lt;/th&gt;&#xA;          &lt;th&gt;0&lt;/th&gt;&#xA;          &lt;th&gt;1&lt;/th&gt;&#xA;          &lt;th&gt;2&lt;/th&gt;&#xA;          &lt;th&gt;3&lt;/th&gt;&#xA;          &lt;th&gt;4&lt;/th&gt;&#xA;          &lt;th&gt;5&lt;/th&gt;&#xA;          &lt;th&gt;6&lt;/th&gt;&#xA;          &lt;th&gt;7&lt;/th&gt;&#xA;          &lt;th&gt;8&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;f&lt;/td&gt;&#xA;          &lt;td&gt;18&lt;/td&gt;&#xA;          &lt;td&gt;76&lt;/td&gt;&#xA;          &lt;td&gt;92&lt;/td&gt;&#xA;          &lt;td&gt;13&lt;/td&gt;&#xA;          &lt;td&gt;50&lt;/td&gt;&#xA;          &lt;td&gt;97&lt;/td&gt;&#xA;          &lt;td&gt;66&lt;/td&gt;&#xA;          &lt;td&gt;54&lt;/td&gt;&#xA;          &lt;td&gt;27&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;e&lt;/p&gt;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;&lt;/th&gt;&#xA;          &lt;th&gt;-1&lt;/th&gt;&#xA;          &lt;th&gt;0&lt;/th&gt;&#xA;          &lt;th&gt;1&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;B&lt;/td&gt;&#xA;          &lt;td&gt;-&lt;/td&gt;&#xA;          &lt;td&gt;-&lt;/td&gt;&#xA;          &lt;td&gt;-&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;Calcule passo-a-passo a &lt;strong&gt;abertura morfológica&lt;/strong&gt; de $f$ pelo elemento estruturante B&lt;/p&gt;&#xA;&lt;h4 id=&#34;abertura-morfológica-de-f-por-b&#34;&gt;Abertura morfológica de f por B&lt;/h4&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;strong&gt;Erosão&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;(f ⊖ B)(1) = min(18,76,92) = 18&lt;/li&gt;&#xA;&lt;li&gt;(f ⊖ B)(2) = min(76,92,13) = 13&lt;/li&gt;&#xA;&lt;li&gt;(f ⊖ B)(3) = min(92,13,50) = 13&lt;/li&gt;&#xA;&lt;li&gt;(f ⊖ B)(4) = min(13,50,97) = 13&lt;/li&gt;&#xA;&lt;li&gt;(f ⊖ B)(5) = min(50,97,66) = 50&lt;/li&gt;&#xA;&lt;li&gt;(f ⊖ B)(6) = min(97,66,54) = 54&lt;/li&gt;&#xA;&lt;li&gt;(f ⊖ B)(7) = min(66,54,27) = 27&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;strong&gt;Dilatação&lt;/strong&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Fundamentos de Cor</title>
+      <link>http://localhost:1313/repositorio/posts/pdi/fund-cor/</link>
+      <pubDate>Sat, 21 Jun 2025 10:56:44 -0300</pubDate>
+      <guid>http://localhost:1313/repositorio/posts/pdi/fund-cor/</guid>
+      <description>&lt;p&gt;Resumo do conteúdo apresentado nos slides da disciplina de Processamento Digital de Imagens, do Departamento de Informática da Universidade Estadual de Maringá, ministrada pelo Prof. Dr. Franklin César Flores sobre os fundamentos de cor em processamento digital de imagens.&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h3 id=&#34;roteiro-da-apresentação&#34;&gt;&lt;strong&gt;Roteiro da Apresentação&lt;/strong&gt;&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Fundamentos Físicos e Perceptuais da Cor&lt;/li&gt;&#xA;&lt;li&gt;Caracterizando a Cor&lt;/li&gt;&#xA;&lt;li&gt;Modelos de Cor Digitais&lt;/li&gt;&#xA;&lt;li&gt;Conversões entre Modelos de Cor&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;hr&gt;&#xA;&lt;h3 id=&#34;1-fundamentos-físicos-e-perceptuais-da-cor&#34;&gt;&lt;strong&gt;1. Fundamentos Físicos e Perceptuais da Cor&lt;/strong&gt;&lt;/h3&gt;&#xA;&lt;p&gt;O estudo da cor é um pilar fundamental no campo do Processamento Digital de Imagens. Compreender como a cor é formada, percebida e representada digitalmente é essencial para qualquer pessoa que trabalhe com imagens.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Fundamentos da Imagem Digital</title>
+      <link>http://localhost:1313/repositorio/posts/pdi/fund-img-dig/</link>
+      <pubDate>Thu, 19 Jun 2025 10:56:44 -0300</pubDate>
+      <guid>http://localhost:1313/repositorio/posts/pdi/fund-img-dig/</guid>
+      <description>&lt;p&gt;Resumo do conteúdo da apresentação &amp;ldquo;Fundamentos da Imagem Digital&amp;rdquo; ministrado pelo Professor Dr. Franklin César Flores sobre conceitos essenciais no processamento digital de imagens, desde a biologia da visão humana até a representação e relações entre pixels em imagens digitais.&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h3 id=&#34;roteiro-da-apresentação&#34;&gt;&lt;strong&gt;Roteiro da Apresentação&lt;/strong&gt;&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;A Visão Humana&lt;/li&gt;&#xA;&lt;li&gt;Sensores e Aquisição de Imagens&lt;/li&gt;&#xA;&lt;li&gt;Formação de Imagem&lt;/li&gt;&#xA;&lt;li&gt;Imagem Digital&lt;/li&gt;&#xA;&lt;li&gt;Amostragem e Quantização&lt;/li&gt;&#xA;&lt;li&gt;Relações entre Pixels&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;hr&gt;&#xA;&lt;h3 id=&#34;1-a-visão-humana&#34;&gt;&lt;strong&gt;1. A Visão Humana&lt;/strong&gt;&lt;/h3&gt;&#xA;&lt;p&gt;O olho humano é revestido por três membranas: &lt;strong&gt;córnea e esclera&lt;/strong&gt;, &lt;strong&gt;coróide&lt;/strong&gt;, e a &lt;strong&gt;retina&lt;/strong&gt;. A retina é a membrana mais interna e atua como o plano-imagem onde a luz forma a imagem, similar a um filme fotográfico.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Introdução Processamento Digital de Imagens</title>
+      <link>http://localhost:1313/repositorio/posts/pdi/intro/</link>
+      <pubDate>Wed, 11 Jun 2025 10:56:44 -0300</pubDate>
+      <guid>http://localhost:1313/repositorio/posts/pdi/intro/</guid>
+      <description>&lt;p&gt;Resumo do conteúdo ministrado pelo Professor Dr. Franklin Cẽsdar Flores na disciplina de Processamento Digital de Imagens da Universidade Estadual de Maringá&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h3 id=&#34;roteiro-da-apresentação&#34;&gt;&lt;strong&gt;Roteiro da Apresentação&lt;/strong&gt;&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Imagens Digitais&lt;/li&gt;&#xA;&lt;li&gt;Processamento Digital de Imagens&lt;/li&gt;&#xA;&lt;li&gt;Aplicações em Processamento Digital de Imagens&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;hr&gt;&#xA;&lt;h3 id=&#34;1-imagens-digitais&#34;&gt;&lt;strong&gt;1. Imagens Digitais&lt;/strong&gt;&lt;/h3&gt;&#xA;&lt;p&gt;Uma imagem é definida como uma representação gráfica, plástica ou fotográfica de um modelo físico. Matematicamente, pode ser descrita como uma função $f(x)$, onde $x$ é uma coordenada espacial. A amplitude ou valor de $f$ em qualquer coordenada $x$ é conhecida como a intensidade ou nível de cinza da imagem naquele ponto.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Sobre</title>
+      <link>http://localhost:1313/repositorio/about/</link>
+      <pubDate>Sat, 17 Jun 2023 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/repositorio/about/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>
