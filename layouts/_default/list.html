@@ -20,8 +20,12 @@
         <h3 class="content-title">
             <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         </h3>
-        {{ with .Summary }}
-        <p class="content-excerpt">{{ . | truncate 120 }}</p>
+        {{ with .Params.description }}
+            <p class="content-excerpt">{{ . }}</p>
+        {{ else }}
+            {{ with .Summary }}
+                <p class="content-excerpt">{{ . | truncate 120 }}</p>
+            {{ end }}
         {{ end }}
     </article>
     {{ end }}

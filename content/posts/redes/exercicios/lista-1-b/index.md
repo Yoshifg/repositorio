@@ -1,6 +1,6 @@
 ---
-title: "Lista de Exercícios 1-B - Redes de Computadores"
-date: 2025-07-21
+title: "Lista de Exercícios 1-B - Camada de Rede"
+date: '2025-07-21T10:56:44-03:00'
 draft: false
 tags: ["redes", "exercicios", "kurose-ross", "roteamento", "bgp"]
 categories: ["Redes de Computadores"]
@@ -35,7 +35,8 @@ O que é crucial é que todos os ASs usem o mesmo protocolo de roteamento **inte
 ---
 
 ## Seção 4.6
-{{< figure src="images/redes/lista-1/sist-autonomo.png" title="Sistema Autonomo de Rede" width="400">}} 
+{{< figure src="sist-autonomo.png" title="Sistema Autonomo de Rede" width="600">}} 
+
 
 ### **R24. Considere a seguinte tabela de roteamento no roteador D antes de receber anúncio do roteador A.**
 | Sub-rede de destino | Roteador seguinte | Número de saltos até o destino |
@@ -169,6 +170,7 @@ B pode aplicar a seguinte política:
 
 #### **Resultado:**
 Dessa forma, C nunca saberá que pode alcançar W (cliente de A) através de B, e não tentará enviar tráfego para B com esse destino. Isso força C a usar sua própria conexão com A, se tiver uma, ou a encontrar outro caminho, impedindo que B transporte tráfego de graça entre A e C.
+
 ---
 
 **Referência:** Kurose, J. F., & Ross, K. W. *Redes de Computadores e a Internet: Uma Abordagem Top-Down*.

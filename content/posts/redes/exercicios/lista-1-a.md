@@ -1,5 +1,5 @@
 ---
-title: "Lista de Exercício 1 - Camada de Rede"
+title: "Lista de Exercício 1-A - Camada de Rede"
 date: 2025-07-20
 draft: false
 tags: ["redes", "exercicios", "kurose-ross"]
