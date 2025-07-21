@@ -4,20 +4,14 @@ draft = false
 title = 'Resolução de Exercícios sobre PDI'
 tags = 'Processamento Digital de Imagens'
 +++
-### 1. Descreva o sistema de cor RGB, considerando a representação das imagens em profundidade de 24-bits
+## 1. Descreva o sistema de cor RGB, considerando a representação das imagens em profundidade de 24-bits
+Em uma representação de **24-bits**, cada pixel é composto por três componentes de 8 bits cada:
 
-O sistema de cor **RGB** (Red, Green, Blue) é um modelo aditivo de representação de cores baseado na combinação de três componentes primárias: vermelho, verde e azul.
+- **Red (R)**: 8 bits, variando de 0 a 255 (256 valores possíveis)
+- **Green (G)**: 8 bits, variando de 0 a 255 (256 valores possíveis)  
+- **Blue (B)**: 8 bits, variando de 0 a 255 (256 valores possíveis)
 
-#### Características do RGB em 24-bits
-
-Em uma representação de **24-bits**, cada pixel é composto por:
-
-| Componente | Bits | Faixa de Valores | Total de Cores |
-|:-----------|:----:|:----------------:|:--------------:|
-| Red (R)    | 8    | 0 - 255          | 256            |
-| Green (G)  | 8    | 0 - 255          | 256            |
-| Blue (B)   | 8    | 0 - 255          | 256            |
-| **Total**  | **24** | **(0,0,0) - (255,255,255)** | **16.777.216** |
+O **total** é de 24 bits por pixel, permitindo **16.777.216 cores diferentes** (256³), com valores variando de (0,0,0) até (255,255,255).
 
 #### Representação na Memória
 
@@ -26,18 +20,25 @@ Cada pixel ocupa **3 bytes** na memória:
 - **Byte 2**: Componente verde (G) 
 - **Byte 3**: Componente azul (B)
 
-#### Exemplos de Cores
+---
+### 2. Sobre resolução de imagens:
+a) O que é resolução de intensidade e como ela pode ser medida
 
-| Cor      | R   | G   | B   | Representação Hexadecimal |
-|:---------|:---:|:---:|:---:|:------------------------:|
-| Preto    | 0   | 0   | 0   | #000000                  |
-| Branco   | 255 | 255 | 255 | #FFFFFF                  |
-| Vermelho | 255 | 0   | 0   | #FF0000                  |
-| Verde    | 0   | 255 | 0   | #00FF00                  |
-| Azul     | 0   | 0   | 255 | #0000FF                  |
-| Amarelo  | 255 | 255 | 0   | #FFFF00                  |
+Resolução de intensidade (ou resolução radiométrica) é o número de níveis diferentes de intensidade (tons de cinza ou cores) que cada pixel de uma imagem pode representar.
 
-### 2. Explique a influência da inclinação da reta em LUTs representados por funções lineares quando aplicados como funções de transformações de intensidade
+Ela é geralmente medida em bits por pixel (bpp). Por exemplo:
+- 8 bits por pixel → 256 níveis (0 a 255).
+- 4 bits por pixel → 16 níveis (0 a 15).
+
+
+b) Qual é o número minímo de bits necessários para armazenar uma imagem com 100 pixels de largura e 100 pixels de altura e com valores de intensidade no intervalo [0, 15]?
+- Cada pixel tem intensidade no intervalo [0, 15], ou seja, 16 níveis, o que requer 4 bits por pixel (pois $2^4 = 16$).
+- A imagem tem: 100 pixels x 100 pixels = 10000 pixels.
+- Logo, o número total de bits necessários é: 10000 x 4 = 40000 pixels
+
+---
+
+## 3. Explique a influência da inclinação da reta em LUTs representados por funções lineares quando aplicados como funções de transformações de intensidade
 
 Em transformações lineares de intensidade, a **Look-Up Table (LUT)** é representada por uma função da forma:
 
