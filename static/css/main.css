@@ -1,3 +1,5 @@
+@import url('./header.css');
+
 /* Variáveis e configurações básicas */
 :root {
     --black-wash: #0D0D0D;
@@ -6,6 +8,7 @@
     --swimmer: #0A8CBF;
     --greek-blue: #0F5FA6;
     --bleached-silk: #F2F2F2;
+    --night-wizard: #333640;
 }
 
 /* Reset e configurações globais */
@@ -30,51 +33,7 @@ main {
     padding: 2rem;
     max-width: 800px;
     margin: 0 auto;
-    padding-top: 4rem;
-}
-
-/* Componente: Header */
-header {
-    width: 100%;
-    background-color: var(--black-wash);
-    box-shadow: 0 1px 1px rgba(200, 200, 200, 0.2);
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-}
-
-.header-content {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.nav-links {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-}
-
-header a {
-    color: var(--swimmer);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1.2rem;
-    transition: color 0.3s ease;
-}
-
-header a:hover {
-    color: var(--blue-atoll);
-    text-decoration: none;
-}
-
-body.light header {
-    background-color: var(--bleached-silk);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding-top: 6rem;
 }
 
 /* Componente: Theme Toggle */
