@@ -50,6 +50,9 @@ body.light header {
 }
 
 @media (max-width: 480px) {
+    header {
+        height: 4.5rem;
+    }
     .header-content {
         padding: 16px 24px;
     }

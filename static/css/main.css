@@ -320,6 +320,10 @@ body.light .empty-state {
 }
 
 @media (max-width: 480px) {
+    main {
+        padding-top: 4.5rem;
+    }
+
     .taxonomy-links {
         justify-content: center;
     }
