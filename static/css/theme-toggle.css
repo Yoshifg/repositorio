@@ -25,7 +25,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: var(--bleached-silk);
+    background-color: var(--night-wizard);
     transition: .4s;
     display: flex;
     align-items: center;
@@ -43,6 +43,10 @@
     background-color: var(--bleached-silk);
     transition: .4s;
     z-index: 2;
+}
+
+body.light .slider:before {
+    background-color: var(--bleached-silk);
 }
 
 input:checked+.slider {
@@ -67,6 +71,6 @@ input:checked+.slider:before {
 }
 
 .moon-icon {
-    color: #e2e8f0;
+    color: var(--bleached-silk);
     margin-left: auto;
 }

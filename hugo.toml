@@ -9,6 +9,9 @@ title = 'Repositório Yoshi'
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+  [markup.tableOfContents]
+    startLevel = 3
+    endLevel = 5
 
 [caches]
   [caches.images]

@@ -3,6 +3,7 @@ date = '2025-06-11T10:56:44-03:00'
 draft = false
 title = 'Introdução Processamento Digital de Imagens'
 tags = 'Processamento Digital de Imagens'
+toc = true
 +++
 Resumo do conteúdo ministrado pelo Professor Dr. Franklin Cẽsdar Flores na disciplina de Processamento Digital de Imagens da Universidade Estadual de Maringá
 
