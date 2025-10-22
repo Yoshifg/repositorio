@@ -21,6 +21,50 @@
     justify-content: center;
 }
 
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 6rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--night-wizard);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--pearl-grey);
+}
+
+.social-icon:hover {
+    background: var(--silver);
+    transform: translateY(-4px);
+}
+
+.social-icon img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0.9);
+}
+
+.social-icon:hover img {
+    filter: brightness(1.2);
+}
+
+/* Tema Light */
+body.light .social-icon {
+    background: rgba(15, 95, 166, 0.1);
+}
+
+body.light .social-icon:hover {
+    background: var(--greek-blue);
+}
+
 /* Estilos responsivos */
 @media (max-width: 768px) {
     .profile img {
