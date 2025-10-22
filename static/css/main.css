@@ -1,10 +1,13 @@
 @import url('./header.css');
+@import url('./footer.css');
 @import url('./theme-toggle.css');
 @import url('./toc.css');
 
 /* Variáveis e configurações básicas */
 :root {
     --black-wash: #0D0D0D;
+    --coarse-wool: #141926;
+    --nero: #262626;
     --thousand-suns-blue: #05DBF2;
     --blue-atoll: #04B2D9;
     --swimmer: #0A8CBF;
@@ -24,7 +27,7 @@
 
 /* Estilos do corpo */
 body {
-    background: var(--black-wash);
+    background: var(--nero);
     color: var(--bleached-silk);
 }
 
@@ -63,29 +66,10 @@ body.light #theme-toggle {
     color: black;
 }
 
-/* Componente: Footer */
-footer {
-    width: 100%;
-    background-color: var(--black-wash);
-    padding: 2rem 0;
-    margin-top: 2rem;
-}
-
-.footer-content {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 2rem;
-}
-
-body.light footer {
-    background-color: var(--bleached-silk);
-    border-top: 1px solid #eaeaea;
-}
-
 .taxonomy-nav {
     margin-bottom: 3rem;
     padding: 1rem 0;
-    border-bottom: 2px solid var(--swimmer);
+    border-bottom: 2px solid var(--bleached-silk);
 }
 
 .taxonomy-links {
@@ -98,10 +82,10 @@ body.light footer {
 }
 
 .taxonomy-links li a {
-    color: var(--swimmer);
+    color: var(--bleached-silk);
     text-decoration: none;
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     padding: 0.5rem 1rem;
     border-radius: 6px;
     transition: all 0.3s ease;
@@ -115,11 +99,11 @@ body.light footer {
 }
 
 body.light .taxonomy-nav {
-    border-bottom: 2px solid var(--greek-blue);
+    border-bottom: 2px solid var(--black-wash);
 }
 
 body.light .taxonomy-links li a {
-    color: var(--greek-blue);
+    color: var(--black-wash);
 }
 
 body.light .taxonomy-links li a:hover {
@@ -136,13 +120,13 @@ body.light .taxonomy-links li a:hover {
 .page-title {
     font-size: 2.5rem;
     font-weight: 700;
-    color: var(--thousand-suns-blue);
+    color: var(--bleached-silk);
     margin: 0;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 body.light .page-title {
-    color: var(--greek-blue);
+    color: var(--black-wash);
     text-shadow: none;
 }
 
@@ -157,9 +141,9 @@ body.light .page-title {
 .content-item {
     background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
     border-radius: 12px;
+    box-shadow: 0 1px 1px var(--pearl-grey);
     padding: 2rem;
     transition: all 0.3s ease;
-    border: 1px solid rgba(5, 219, 242, 0.2);
     position: relative;
     overflow: hidden;
 }
@@ -171,7 +155,7 @@ body.light .page-title {
     left: 0;
     right: 0;
     height: 3px;
-    background: var(--thousand-suns-blue);
+    background: var(--pearl-grey);
 }
 
 body.light .content-item::before {
@@ -181,7 +165,6 @@ body.light .content-item::before {
 .content-item:hover {
     transform: translateY(-8px);
     box-shadow: 0 15px 35px rgba(5, 219, 242, 0.15);
-    border-color: var(--swimmer);
 }
 
 body.light .content-item {
@@ -201,14 +184,14 @@ body.light .content-item:hover {
 
 .content-date {
     font-size: 0.9rem;
-    color: var(--blue-atoll);
+    color: var(--quicksilver);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
 body.light .content-date {
-    color: var(--swimmer);
+    color: var(--silver);
 }
 
 /* Componente: Título do Conteúdo */

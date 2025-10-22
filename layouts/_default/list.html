@@ -14,9 +14,11 @@
 <div class="content-grid">
     {{ range .Pages }}
     <article class="content-item">
+        {{ if eq .Section "posts" }}
         <div class="content-meta">
             <time class="content-date">{{ .Date.Format "02/01/2006" }}</time>
         </div>
+        {{ end }}
         <h3 class="content-title">
             <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         </h3>
