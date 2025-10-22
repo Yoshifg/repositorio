@@ -1,5 +1,6 @@
 @import url('./header.css');
 @import url('./theme-toggle.css');
+@import url('./toc.css');
 
 /* Variáveis e configurações básicas */
 :root {
@@ -30,6 +31,12 @@ body {
 body.light {
     background: var(--bleached-silk);
     color: var(--black-wash);
+}
+
+.title-homepage{
+    text-align: center;
+    font-size: 2.5rem;
+    padding: 2rem;
 }
 
 /* Componente: Layout principal */
@@ -116,7 +123,7 @@ body.light .taxonomy-links li a {
 }
 
 body.light .taxonomy-links li a:hover {
-    color: var(--swimmer);
+    color: var(--black-wash);
     background-color: rgba(15, 95, 166, 0.1);
 }
 
@@ -164,7 +171,11 @@ body.light .page-title {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--thousand-suns-blue), var(--blue-atoll));
+    background: var(--thousand-suns-blue);
+}
+
+body.light .content-item::before {
+    background: var(--black-wash);
 }
 
 .content-item:hover {

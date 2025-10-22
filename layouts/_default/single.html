@@ -3,10 +3,12 @@
     <h2>{{ .Title }}</h2>
     <p><small>{{ .Date.Format "02/01/2006" }}</small></p>
     {{ if .TableOfContents }}
+      <div class="toc-wrapper">
+        <button class="toc-toggle">Índice</button>
         <div class="toc">
-            <h3>Índice</h3>
-            {{ .TableOfContents }}
+          {{ .TableOfContents }}
         </div>
+      </div>
     {{ end }}
 
     {{ .Content }}

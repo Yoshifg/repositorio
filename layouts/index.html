@@ -1,5 +1,5 @@
 {{ define "main" }}
-<h1>Bem-vindo ao {{ .Site.Title }}</h1>
+<h1 class="title-homepage">Bem-vindo ao {{ .Site.Title }}</h1>
 
 <h2>Posts Recentes</h2>
 {{ $posts := where site.RegularPages "Section" "posts" }}

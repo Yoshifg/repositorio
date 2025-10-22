@@ -4,6 +4,7 @@ draft = false
 title = 'Lista de Exrecíco 2-B: Camada de Enlace'
 description = 'Respostas para as questões do capítulo 5 do livro Redes de Computadores e a Internet de Kurose e Ross.'
 +++
+# **Olá pessoal!**
 ### **Problemas de Cálculo (P5 e P6)**
 
 Para resolver estes problemas, utilizamos o método de Verificação de Redundância Cíclica (CRC) descrito na Seção 5.2.3 do livro. O gerador `G = 10011` tem 5 bits, portanto, o número de bits de redundância é `r = 5 - 1 = 4`. O valor de `R` é o resto da divisão de `D * 2^r` (ou seja, `D` com 4 zeros anexados) por `G`, usando aritmética de módulo-2 (XOR).
