@@ -58,7 +58,8 @@
 
 /* Tema Light */
 body.light .social-icon {
-    background: rgba(15, 95, 166, 0.1);
+    background: var(--pearl-grey);
+    color: var(--bleached-silk);
 }
 
 body.light .social-icon:hover {
