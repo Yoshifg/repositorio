@@ -10,32 +10,56 @@
     <h2 class="page-title">{{ .Title }}</h2>
 </div>
 
-{{ if .Pages }}
-<div class="content-grid">
-    {{ range .Pages }}
-    <article class="content-item">
-        {{ if eq .Section "posts" }}
-        <div class="content-meta">
-            <time class="content-date">{{ .Date.Format "02/01/2006" }}</time>
-        </div>
+<!-- Se for página de tags, exiba as descrições -->
+{{ if eq .Kind "taxonomy" }}
+  {{ if eq .Type "tags" }}
+    <div class="tags-grid">
+      {{ range .Pages }}
+      {{ $tagName := .Title | lower }}
+      {{ $tagData := index .Site.Data.tag_descriptions $tagName }}
+      
+      <div class="tag-card">
+        <h3 class="tag-title">{{ .Title }}</h3>
+        {{ if $tagData }}
+          <p class="tag-description">{{ $tagData.description }}</p>
         {{ end }}
-        <h3 class="content-title">
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </h3>
-        {{ with .Params.description }}
-            <p class="content-excerpt">{{ . }}</p>
-        {{ else }}
-            {{ with .Summary }}
-                <p class="content-excerpt">{{ . | truncate 120 }}</p>
-            {{ end }}
-        {{ end }}
-    </article>
-    {{ end }}
-</div>
+        <p class="tag-count">{{ len .Pages }} artigos</p>
+        <a href="{{ .RelPermalink }}" class="tag-link">Ver artigos →</a>
+      </div>
+      {{ end }}
+    </div>
+  {{ else }}
+    {{ partial "content-grid" . }}
+  {{ end }}
 {{ else }}
-<div class="empty-state">
-    <p>Nenhum conteúdo encontrado.</p>
-</div>
+  <!-- Página de posts normalmente -->
+  {{ if .Pages }}
+  <div class="content-grid">
+      {{ range .Pages }}
+      <article class="content-item">
+          {{ if eq .Section "posts" }}
+          <div class="content-meta">
+              <time class="content-date">{{ .Date.Format "02/01/2006" }}</time>
+          </div>
+          {{ end }}
+          <h3 class="content-title">
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h3>
+          {{ with .Params.description }}
+              <p class="content-excerpt">{{ . }}</p>
+          {{ else }}
+              {{ with .Summary }}
+                  <p class="content-excerpt">{{ . | truncate 120 }}</p>
+              {{ end }}
+          {{ end }}
+      </article>
+      {{ end }}
+  </div>
+  {{ else }}
+  <div class="empty-state">
+      <p>Nenhum conteúdo encontrado.</p>
+  </div>
+  {{ end }}
 {{ end }}
 
 {{ end }}

@@ -1,0 +1,88 @@
+.tags-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.tag-card {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border: 1px solid rgba(5, 219, 242, 0.2);
+  border-radius: 8px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.tag-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--bleached-silk);
+}
+
+.tag-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(5, 219, 242, 0.15);
+}
+
+.tag-title {
+  font-size: 1.5rem;
+  color: var(--bleached-silk);
+  margin-bottom: 0.5rem;
+}
+
+.tag-description {
+  color: var(--bleached-silk);
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.tag-count {
+  color: var(--quicksilver);
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+
+.tag-link {
+  display: inline-block;
+  color: var(--bleached-silk);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.tag-link:hover {
+  color: var(--blue-atoll);
+}
+
+/* Tema Light */
+body.light .tag-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+}
+
+body.light .tag-title {
+  color: var(--greek-blue);
+}
+
+body.light .tag-description {
+  color: var(--black-wash);
+}
+
+body.light .tag-count {
+  color: var(--sumi-ink);
+}
+
+body.light .tag-link {
+  color: var(--greek-blue);
+}
+
+body.light .tag-link:hover {
+  color: var(--swimmer);
+}

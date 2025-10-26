@@ -3,6 +3,8 @@
 @import url('./theme-toggle.css');
 @import url('./toc.css');
 @import url('./figure.css');
+@import url('./tag-card.css');
+@import url('./about.css');
 
 /* Variáveis e configurações básicas */
 :root {

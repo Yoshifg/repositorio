@@ -1,4 +1,31 @@
-estrutura-de-dados: "Artigos sobre listas, árvores, grafos e outras estruturas para organizar dados."
-inteligencia-artificial: "Posts sobre machine learning, redes neurais e algoritmos de IA."
-hugo: "Tutoriais e dicas sobre o gerador de sites estáticos Hugo."
-Processamento Digital de Imagem: "Artigos sobre técnicas de processamento e análise de imagens digitais."
+finanças:
+  title: "Finanças"
+  description: "Artigos sobre teoria financeira, análise de investimentos e gestão de portfólios."
+
+investimentos:
+  title: "Investimentos"
+  description: "Estratégias de investimento, análise fundamental e técnica."
+
+markowitz:
+  title: "Markowitz"
+  description: "Conteúdo relacionado à Teoria Moderna do Portfólio de Harry Markowitz."
+
+mpt:
+  title: "MPT"
+  description: "Modern Portfolio Theory - Teoria Moderna do Portfólio."
+
+portfolio:
+  title: "Portfólio"
+  description: "Seleção, otimização e análise de carteiras de investimento."
+
+nsga-ii:
+  title: "NSGA-II"
+  description: "Artigos sobre o algoritmo genético multi-objetivo NSGA-II e suas aplicações."
+
+otimização-multi-objetivo:
+  title: "Otimização Multi-Objetivo"
+  description: "Técnicas e algoritmos para resolver problemas com múltiplos objetivos conflitantes."
+
+algoritmos-genéticos:
+  title: "Algoritmos Genéticos"
+  description: "Exploração de algoritmos inspirados na evolução natural para otimização e busca."
