@@ -2,6 +2,7 @@
 @import url('./footer.css');
 @import url('./theme-toggle.css');
 @import url('./toc.css');
+@import url('./figure.css');
 
 /* Variáveis e configurações básicas */
 :root {

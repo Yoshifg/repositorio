@@ -15,7 +15,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: var(--thousand-suns-blue);
+  background: var(--bleached-silk);
   border-radius: 8px 8px 0 0;
 }
 
@@ -86,7 +86,7 @@
   content: '▸';
   position: absolute;
   left: 0;
-  color: var(--blue-atoll);
+  color: var(--bleached-silk);
   font-weight: bold;
 }
 
@@ -106,7 +106,7 @@
 .toc ul ul {
   margin-left: 1rem;
   margin-top: 0.5rem;
-  border-left: 2px solid rgba(5, 219, 242, 0.3);
+  border-left: 2px solid var(--bleached-silk);
   padding-left: 1rem;
 }
 
@@ -114,6 +114,10 @@
 body.light .toc-wrapper {
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.light .toc-wrapper::before {
+  background: var(--black-wash);
 }
 
 body.light .toc-toggle {
@@ -125,7 +129,7 @@ body.light .toc h2 {
 }
 
 body.light .toc ul li::before {
-  color: var(--swimmer);
+  color: var(--black-wash);
 }
 
 body.light .toc a {
@@ -137,7 +141,7 @@ body.light .toc a:hover {
 }
 
 body.light .toc ul ul {
-  border-left-color: rgba(15, 95, 166, 0.3);
+  border-left-color: var(--black-wash);
 }
 
 body.light .toc.collapsed {

@@ -6,10 +6,23 @@
 {{ if $posts }}
 <div class="content-grid">
     {{ range $posts }}
-    <div class="content-item">
-        <div class="content-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
-        <div class="content-date">{{ .Date.Format "02/01/2006" }}</div>
-    </div>
+    <article class="content-item">
+        {{ if eq .Section "posts" }}
+        <div class="content-meta">
+            <time class="content-date">{{ .Date.Format "02/01/2006" }}</time>
+        </div>
+        {{ end }}
+        <h3 class="content-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h3>
+        {{ with .Params.description }}
+            <p class="content-excerpt">{{ . }}</p>
+        {{ else }}
+            {{ with .Summary }}
+                <p class="content-excerpt">{{ . | truncate 120 }}</p>
+            {{ end }}
+        {{ end }}
+    </article>
     {{ end }}
 </div>
 {{ else }}
