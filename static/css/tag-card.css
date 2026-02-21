@@ -6,13 +6,13 @@
 }
 
 .tag-card {
-  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-  border: 1px solid rgba(5, 219, 242, 0.2);
-  border-radius: 8px;
-  padding: 1.5rem;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 12px;
+    box-shadow: 0 1px 1px var(--night-wizard);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
 
 .tag-card::before {
@@ -22,12 +22,12 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: var(--bleached-silk);
+  background: var(--pearl-grey);
 }
 
 .tag-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(5, 219, 242, 0.15);
+  box-shadow: 0 15px 35px var(--quicksilver);
 }
 
 .tag-title {
@@ -58,17 +58,22 @@
 }
 
 .tag-link:hover {
-  color: var(--blue-atoll);
+  color: var(--quicksilver);
 }
 
 /* Tema Light */
 body.light .tag-card {
-  background: white;
-  border: 1px solid #e2e8f0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+body.light .tag-card::before {
+    background: var(--black-wash);
 }
 
 body.light .tag-title {
-  color: var(--greek-blue);
+  color: var(--black-wash);
 }
 
 body.light .tag-description {
@@ -80,7 +85,7 @@ body.light .tag-count {
 }
 
 body.light .tag-link {
-  color: var(--greek-blue);
+  color: var(--black-wash);
 }
 
 body.light .tag-link:hover {

@@ -22,10 +22,10 @@ nsga-ii:
   title: "NSGA-II"
   description: "Artigos sobre o algoritmo genético multi-objetivo NSGA-II e suas aplicações."
 
-otimização-multi-objetivo:
+otimização multi-objetivo:
   title: "Otimização Multi-Objetivo"
   description: "Técnicas e algoritmos para resolver problemas com múltiplos objetivos conflitantes."
 
-algoritmos-genéticos:
+algoritmos genéticos:
   title: "Algoritmos Genéticos"
-  description: "Exploração de algoritmos inspirados na evolução natural para otimização e busca."
+  description: "Algoritmos inspirados na evolução natural para otimização e busca."

@@ -42,7 +42,7 @@
 }
 
 .social-icon:hover {
-    background: var(--silver);
+    background: var(--sumi-ink);
     transform: translateY(-4px);
 }
 
@@ -63,13 +63,13 @@ body.light .social-icon {
 }
 
 body.light .social-icon:hover {
-    background: var(--greek-blue);
+    background: var(--sumi-ink);
 }
 
 /* Estilos responsivos */
 @media (max-width: 768px) {
     .profile img {
-        width: 150px;
-        height: 150px;
+        width: 200px;
+        height: 200px;
     }
 }

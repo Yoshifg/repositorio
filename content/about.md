@@ -4,7 +4,7 @@ draft = false
 title = 'Sobre'
 +++
 
-Sou Yoshiyuki, estudante de Ciência da Computação na Universidade Estadual de Maringá (UEM) com formatura prevista para 2025.
+Sou Yoshiyuki, bacharel em Ciência da Computação pela Universidade Estadual de Maringá (UEM).
 
 Meus principais interesses profissionais estão na interseção entre tecnologia e mercado financeiro. Tenho foco em Ciência de Dados e na aplicação de Inteligência Artificial para modelagem e análise financeira.
 

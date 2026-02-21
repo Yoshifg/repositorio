@@ -2,7 +2,7 @@
   position: relative;
   margin-bottom: 2rem;
   background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-  border: 1px solid rgba(5, 219, 242, 0.2);
+  border: 1px solid var(--sumi-ink);
   padding: 1rem;
   border-radius: 8px;
   overflow: hidden;
@@ -98,7 +98,7 @@
 }
 
 .toc a:hover {
-  color: var(--thousand-suns-blue);
+  color: var(--silver);
   padding-left: 0.5rem;
 }
 
@@ -137,7 +137,7 @@ body.light .toc a {
 }
 
 body.light .toc a:hover {
-  color: var(--greek-blue);
+  color: var(--sumi-ink);
 }
 
 body.light .toc ul ul {

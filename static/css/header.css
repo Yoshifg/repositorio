@@ -3,7 +3,7 @@ header {
     width: 100%;
     height: 6rem;
     background-color: var(--nero);
-    box-shadow: 0 1px 1px rgba(200, 200, 200, 0.2);
+    box-shadow: 0 1px 1px var(--sumi-ink);
     position: fixed;
     top: 0;
     left: 0;
@@ -40,8 +40,12 @@ body.light header a {
 }
 
 header a:hover {
-    color: var(--blue-atoll);
+    color: var(--silver);
     text-decoration: none;
+}
+
+body.light header a:hover {
+    color: var(--sumi-ink);
 }
 
 body.light header {
