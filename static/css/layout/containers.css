@@ -11,6 +11,18 @@
     var(--space-8);
 }
 
+@media (min-width: 1080px) {
+  .site-main:has(.article-shell--with-toc) {
+    max-width: 1160px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .site-main:has(.article-shell--with-toc) {
+    max-width: 1460px;
+  }
+}
+
 .container-reading {
   max-width: var(--container-reading);
   margin: 0 auto;

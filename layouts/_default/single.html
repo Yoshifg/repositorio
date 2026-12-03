@@ -1,8 +1,9 @@
 {{ define "main" }}
-<div class="article-shell">
+{{ $hasToc := strings.Contains .TableOfContents "<li>" }}
+<div class="article-shell{{ if $hasToc }} article-shell--with-toc{{ end }}">
   <a class="article-back-link" href="{{ "posts/" | relURL }}">&larr; Voltar para posts</a>
 
-  <article>
+  <article class="article-container">
     <header class="article-header">
       <div class="article-meta">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
@@ -25,19 +26,21 @@
       {{ end }}
     </header>
 
-    {{ if strings.Contains .TableOfContents "<li>" }}
-    <div class="toc-wrapper">
-      <button type="button" class="toc-toggle" aria-expanded="true">
-        <span class="toc-toggle-label">Índice</span>
-        <svg class="toc-toggle-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m6 9 6 6 6-6"></path>
-        </svg>
-      </button>
-      <div class="toc">
-        {{ .TableOfContents }}
+    {{ if $hasToc }}
+    <aside class="article-toc" aria-label="Índice do artigo">
+      <div class="toc-wrapper">
+        <button type="button" class="toc-toggle" aria-expanded="true">
+          <span class="toc-toggle-label">Índice</span>
+          <svg class="toc-toggle-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <div class="toc">
+          {{ .TableOfContents }}
+        </div>
       </div>
-    </div>
+    </aside>
     {{ end }}
 
     <div class="prose">
