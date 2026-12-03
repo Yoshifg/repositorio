@@ -5,6 +5,7 @@ title = 'A Teoria de Seleção de Portfólios de Markowitz'
 tags = ["Finanças", "Investimentos", "Portfolio", "Markowitz", "MPT"]
 categories = ["Finanças Quantitativas"]
 description = "Uma análise formal do Modelo de Markowitz, o arcabouço seminal da Teoria Moderna do Portfólio (MPT) que quantificou os princípios da diversificação e otimização de carteiras."
+featured = true
 +++
 
 ## Introdução ao Modelo de Markowitz

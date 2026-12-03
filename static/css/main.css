@@ -15,6 +15,7 @@
 
 /* Components */
 @import url('./components/theme-toggle.css');
+@import url('./components/carousel.css');
 @import url('./components/post-card.css');
 @import url('./components/tag-card.css');
 @import url('./components/article.css');

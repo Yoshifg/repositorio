@@ -5,6 +5,7 @@ title = 'e-means'
 description = "Desenvolvimento do algoritmo e-means, passando pela evolução dos algoritmos a partir do k-means de Lloyd."
 tags = ["Machine Learning", "Statistical Learning", "Clusterização"]
 categories = ["Machine Learning"]
+featured = true
 +++
 # K-MEANS
 

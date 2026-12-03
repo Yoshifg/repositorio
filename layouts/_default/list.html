@@ -59,8 +59,8 @@
   {{ end }}
 {{ else }}
   {{ if .Pages }}
-  <div class="content-grid">
-    {{ range .Pages }}
+  <div class="post-list">
+    {{ range .Pages.ByDate.Reverse }}
     {{ partial "post-card.html" . }}
     {{ end }}
   </div>

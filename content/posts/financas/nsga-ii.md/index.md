@@ -5,6 +5,7 @@ title = 'Otimização de portfólio com NSGA-II'
 description = "Exploração do uso do algoritmo genético multi-objetivo NSGA-II para otimização de portfólios de investimento, incluindo código e explicações detalhadas."
 tags = ["Finanças", "Investimentos", "Portfolio", "NSGA-II", "Otimização Multi-Objetivo", "Algoritmos Genéticos", "MPT", "Markowitz"]
 categories = ["Finanças Quantitativas"]
+featured = true
 +++
 
 ## Introdução

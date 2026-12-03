@@ -1,0 +1,29 @@
+<article class="featured-card">
+  <div class="featured-card-top">
+    <span class="featured-badge">Destaque</span>
+    <time class="featured-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
+  </div>
+
+  <h3 class="featured-title">
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </h3>
+
+  {{ with .Params.description }}
+  <p class="featured-excerpt">{{ . }}</p>
+  {{ else }}
+  {{ with .Summary }}
+  <p class="featured-excerpt">{{ . | plainify | truncate 140 }}</p>
+  {{ end }}
+  {{ end }}
+
+  <div class="featured-footer">
+    {{ with .GetTerms "tags" }}
+    <div class="tag-list tag-list--compact" data-tag-list>
+      {{ range . }}
+      <a class="tag-pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+    <span class="content-read-more" aria-hidden="true">Ler &rarr;</span>
+  </div>
+</article>
