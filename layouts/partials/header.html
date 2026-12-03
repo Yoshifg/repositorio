@@ -1,30 +1,43 @@
-<header>
-    <div class="header-content">
-        <div class="logo">
-            <a href="{{ .Site.BaseURL }}">YOSHIREPO</a>
-        </div>
-        <div class="header-nav-links">
-            <a href="{{ .Site.BaseURL }}about">Sobre</a>
-            <a href="{{ .Site.BaseURL }}posts">Posts</a>
+<header class="site-header">
+  <div class="header-content">
+    <a class="site-logo" href="{{ "" | relURL }}">
+      YOSHI<span class="site-logo-accent">REPO</span>
+    </a>
 
-            <div class="theme-switch-wrapper">
-                <label class="theme-switch">
-                    <input type="checkbox" id="theme-toggle-checkbox">
-                    <span class="slider round">
-                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <path
-                                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
-                            </path>
-                        </svg>
-                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </span>
-                </label>
-            </div>
-        </div>
-    </div>
+    <nav class="header-nav" aria-label="Navegação principal">
+      <ul class="header-nav-links">
+        <li>
+          <a class="header-nav-link{{ if or (eq .Section "posts") (eq .Type "posts") }} is-active{{ end }}"
+            href="{{ "posts/" | relURL }}">Posts</a>
+        </li>
+        <li>
+          <a class="header-nav-link{{ if eq .Type "tags" }} is-active{{ end }}"
+            href="{{ "tags/" | relURL }}">Tags</a>
+        </li>
+        <li>
+          <a class="header-nav-link{{ if or (eq .Type "about") (eq .RelPermalink ("about/" | relURL)) }} is-active{{ end }}"
+            href="{{ "about/" | relURL }}">Sobre</a>
+        </li>
+      </ul>
+
+      <span class="header-divider" aria-hidden="true"></span>
+
+      <div class="theme-switch-wrapper">
+        <label class="theme-switch" aria-label="Alternar tema claro e escuro">
+          <input type="checkbox" id="theme-toggle-checkbox">
+          <span class="slider">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </label>
+      </div>
+    </nav>
+  </div>
 </header>

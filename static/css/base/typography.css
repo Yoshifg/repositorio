@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Typography & Prose Elements (Articles, Tables, Code, Math)
+   ========================================================================== */
+
+.prose {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: var(--leading-relaxed);
+}
+
+.prose > *:first-child {
+  margin-top: 0;
+}
+
+.prose p {
+  margin: 0 0 var(--space-5);
+}
+
+.prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--border-accent);
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
+}
+
+.prose a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
+}
+
+/* Headings inside prose */
+.prose h2 {
+  margin: var(--space-12) 0 var(--space-4);
+  padding-bottom: var(--space-2);
+  font-size: var(--text-2xl);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.prose h3 {
+  margin: var(--space-8) 0 var(--space-3);
+  font-size: var(--text-xl);
+}
+
+.prose h4 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--text-lg);
+}
+
+/* Lists */
+.prose ul,
+.prose ol {
+  margin: 0 0 var(--space-6);
+  padding-left: var(--space-6);
+}
+
+.prose li {
+  margin-bottom: var(--space-2);
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+/* Blockquotes */
+.prose blockquote {
+  margin: var(--space-6) 0;
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline Code */
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.15em 0.42em;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-inline-code);
+  color: var(--accent);
+  word-break: break-word;
+}
+
+/* Code Blocks (Hugo Chroma .highlight and plain <pre>) */
+.highlight {
+  margin: var(--space-6) 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+pre {
+  margin: var(--space-6) 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-code) !important;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.highlight pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  overflow-x: auto;
+}
+
+.code-long {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  margin: var(--space-6) 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+}
+
+th:last-child,
+td:last-child {
+  border-right: 0;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+thead th {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--bg-subtle);
+}
+
+/* KaTeX Math Responsiveness */
+.katex-display {
+  margin: var(--space-6) 0 !important;
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media (max-width: 640px) {
+  .prose {
+    font-size: 1rem;
+  }
+
+  .prose h2 {
+    font-size: 1.35rem;
+  }
+
+  .prose h3 {
+    font-size: 1.15rem;
+  }
+
+  pre {
+    padding: var(--space-4);
+    font-size: 0.8125rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}

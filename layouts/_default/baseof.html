@@ -2,73 +2,84 @@
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="{{ .Site.BaseURL }}favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}Repositório de estudos, artigos e códigos sobre Finanças Quantitativas, Ciência de Dados e Inteligência Artificial.{{ end }}">
+  <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}">
 
-    <title>{{ block "title" . }}{{ .Title }}{{ end }}</title>
-    <link rel="stylesheet" href="{{ .Site.BaseURL }}css/main.css">
-    <link rel="stylesheet" href="{{ .Site.BaseURL }}css/about.css">
-    <script src="{{ .Site.BaseURL }}js/image-protection.js"></script>
-    <script src="{{ .Site.BaseURL }}js/toc-toggle.js"></script>
+  <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}{{ end }}</title>
 
-    <!-- KaTeX extension -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
-        integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"
-        integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6"
-        crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
-        integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
-        onload="renderMathInElement(document.body);"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+
+  <!-- Scripts -->
+  <script defer src="{{ "js/image-protection.js" | relURL }}"></script>
+  <script defer src="{{ "js/toc-toggle.js" | relURL }}"></script>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+    integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"
+    integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6"
+    crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
+    integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh"
+    crossorigin="anonymous"></script>
 </head>
 
 <body class="dark">
-    {{ partial "header.html" . }}
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.body.className = 'light';
+        }
+      } catch (e) { }
+    })();
+  </script>
 
-    <main>
-        {{ block "main" . }}{{ end }}
-    </main>
+  {{ partial "header.html" . }}
 
-    {{partial "footer.html" . }}
+  <main class="site-main">
+    {{ block "main" . }}{{ end }}
+  </main>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const themeToggle = document.getElementById('theme-toggle-checkbox');
+  {{ partial "footer.html" . }}
 
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'light') {
-                document.body.className = 'light';
-                themeToggle.checked = false;
-            } else {
-                document.body.className = 'dark';
-                themeToggle.checked = true;
-            }
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const themeToggle = document.getElementById('theme-toggle-checkbox');
+      if (themeToggle) {
+        const isLight = document.body.classList.contains('light');
+        themeToggle.checked = !isLight;
 
-            themeToggle.addEventListener('change', function () {
-                if (this.checked) {
-                    document.body.className = 'dark';
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    document.body.className = 'light';
-                    localStorage.setItem('theme', 'light');
-                }
-            });
+        themeToggle.addEventListener('change', function () {
+          const nextTheme = this.checked ? 'dark' : 'light';
+          document.body.className = nextTheme;
+          try {
+            localStorage.setItem('theme', nextTheme);
+          } catch (e) { }
         });
-    </script>
+      }
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            renderMathInElement(document.body, {
-                delimiters: [
-                    { left: "$$", right: "$$", display: true },
-                    { left: "$", right: "$", display: false },
-                    { left: "\\(", right: "\\)", display: false },
-                    { left: "\\[", right: "\\]", display: true }
-                ],
-                throwOnError: false
-            });
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
         });
-    </script>
+      }
+    });
+  </script>
 </body>
 
 </html>

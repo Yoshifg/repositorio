@@ -1,65 +1,73 @@
 {{ define "main" }}
-<div class="taxonomy-nav">
-    <ul class="taxonomy-links">
-        <li><a href="{{ .Site.BaseURL }}posts/">Posts</a></li>
-        <li><a href="{{ .Site.BaseURL }}tags/">Tags</a></li>
-    </ul>
-</div>
+{{ $isTagsTaxonomy := and (eq .Kind "taxonomy") (eq .Type "tags") }}
+{{ $isTagTerm := and (eq .Kind "term") (eq .Type "tags") }}
+{{ $count := len .Pages }}
 
 <div class="page-header">
-    <h2 class="page-title">{{ .Title }}</h2>
+  <div class="page-header-info">
+    <h1 class="page-title">{{ if $isTagTerm }}#{{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ if $isTagTerm }}
+      {{ $currentTagData := index hugo.Data.tag_descriptions (.Title | lower) }}
+      {{ if $currentTagData }}
+      <p class="page-subtitle">{{ $currentTagData.description }}</p>
+      {{ else }}
+      <p class="page-subtitle">{{ $count }} {{ if eq $count 1 }}artigo publicado{{ else }}artigos publicados{{ end }}</p>
+      {{ end }}
+    {{ else if $isTagsTaxonomy }}
+    <p class="page-subtitle">{{ $count }} {{ if eq $count 1 }}tag cadastrada{{ else }}tags cadastradas{{ end }}</p>
+    {{ else }}
+    <p class="page-subtitle">{{ $count }} {{ if eq $count 1 }}artigo publicado{{ else }}artigos publicados{{ end }}</p>
+    {{ end }}
+  </div>
+
+  <nav class="taxonomy-nav" aria-label="Alternar visualização">
+    <ul class="taxonomy-links">
+      <li>
+        <a href="{{ "posts/" | relURL }}" class="{{ if not (or $isTagsTaxonomy $isTagTerm) }}is-active{{ end }}">Posts</a>
+      </li>
+      <li>
+        <a href="{{ "tags/" | relURL }}" class="{{ if or $isTagsTaxonomy $isTagTerm }}is-active{{ end }}">Tags</a>
+      </li>
+    </ul>
+  </nav>
 </div>
 
-<!-- Se for página de tags, exiba as descrições -->
-{{ if eq .Kind "taxonomy" }}
-  {{ if eq .Type "tags" }}
-    <div class="tags-grid">
-      {{ range .Pages }}
-      {{ $tagName := .Title | lower }}
-      {{ $tagData := index .Site.Data.tag_descriptions $tagName }}
-      
-      <div class="tag-card">
-        <h3 class="tag-title">{{ .Title }}</h3>
-        {{ if $tagData }}
-          <p class="tag-description">{{ $tagData.description }}</p>
-        {{ end }}
-        <p class="tag-count">{{ len .Pages }} artigos</p>
-        <a href="{{ .RelPermalink }}" class="tag-link">Ver artigos →</a>
-      </div>
-      {{ end }}
-    </div>
-  {{ else }}
-    {{ partial "content-grid" . }}
-  {{ end }}
-{{ else }}
-  <!-- Página de posts normalmente -->
+{{ if $isTagsTaxonomy }}
   {{ if .Pages }}
-  <div class="content-grid">
-      {{ range .Pages }}
-      <article class="content-item">
-          {{ if eq .Section "posts" }}
-          <div class="content-meta">
-              <time class="content-date">{{ .Date.Format "02/01/2006" }}</time>
-          </div>
-          {{ end }}
-          <h3 class="content-title">
-              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          </h3>
-          {{ with .Params.description }}
-              <p class="content-excerpt">{{ . }}</p>
-          {{ else }}
-              {{ with .Summary }}
-                  <p class="content-excerpt">{{ . | truncate 120 }}</p>
-              {{ end }}
-          {{ end }}
-      </article>
+  <div class="tags-grid">
+    {{ range .Pages }}
+    {{ $tagName := .Title | lower }}
+    {{ $tagData := index hugo.Data.tag_descriptions $tagName }}
+    {{ $articleCount := len .Pages }}
+
+    <article class="tag-card">
+      <div class="tag-card-header">
+        <h2 class="tag-title">{{ .Title }}</h2>
+        <span class="tag-count">{{ $articleCount }} {{ if eq $articleCount 1 }}artigo{{ else }}artigos{{ end }}</span>
+      </div>
+      {{ if $tagData }}
+      <p class="tag-description">{{ $tagData.description }}</p>
       {{ end }}
+      <a href="{{ .RelPermalink }}" class="tag-link">Ver artigos &rarr;</a>
+    </article>
+    {{ end }}
   </div>
   {{ else }}
   <div class="empty-state">
-      <p>Nenhum conteúdo encontrado.</p>
+    <p>Nenhuma tag encontrada.</p>
+  </div>
+  {{ end }}
+{{ else }}
+  {{ if .Pages }}
+  <div class="content-grid">
+    {{ range .Pages }}
+    {{ partial "post-card.html" . }}
+    {{ end }}
+  </div>
+  {{ else }}
+  <div class="empty-state">
+    <p>Nenhum conteúdo encontrado.</p>
   </div>
   {{ end }}
 {{ end }}
-
 {{ end }}

@@ -1,0 +1,32 @@
+<article class="content-item">
+  {{ if eq .Section "posts" }}
+  <div class="content-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
+    <span class="content-meta-dot" aria-hidden="true"></span>
+    <span>{{ .ReadingTime }} min de leitura</span>
+  </div>
+  {{ end }}
+
+  <h3 class="content-title">
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </h3>
+
+  {{ with .Params.description }}
+  <p class="content-excerpt">{{ . }}</p>
+  {{ else }}
+  {{ with .Summary }}
+  <p class="content-excerpt">{{ . | plainify | truncate 140 }}</p>
+  {{ end }}
+  {{ end }}
+
+  <div class="content-footer">
+    {{ with .GetTerms "tags" }}
+    <div class="tag-list">
+      {{ range first 3 . }}
+      <a class="tag-pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+    <span class="content-read-more" aria-hidden="true">Ler &rarr;</span>
+  </div>
+</article>

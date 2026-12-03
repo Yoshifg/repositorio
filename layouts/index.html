@@ -1,31 +1,37 @@
 {{ define "main" }}
-<h1 class="title-homepage">{{ .Site.Title }}</h1>
+<section class="hero">
+  <!--
+  <span class="hero-badge">Finanças Quantitativas &bull; Ciência de Dados &bull; IA</span>
+  -->
+  <h1 class="hero-title">
+    Repositório <span class="hero-title-accent">Yoshi</span>
+  </h1>
+  <p class="hero-subtitle">
+    Anotações sobre coisas que estudei.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ "posts/" | relURL }}">Explorar posts &rarr;</a>
+    <a class="btn btn-secondary" href="{{ "about/" | relURL }}">Sobre mim</a>
+  </div>
+</section>
 
-<h2>Posts Recentes</h2>
-{{ $posts := where site.RegularPages "Section" "posts" }}
-{{ if $posts }}
-<div class="content-grid">
+<section aria-labelledby="recent-posts-heading">
+  <div class="section-header">
+    <h2 id="recent-posts-heading" class="section-title">Posts Recentes</h2>
+    <a class="section-link" href="{{ "posts/" | relURL }}">Ver todos &rarr;</a>
+  </div>
+
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ if $posts }}
+  <div class="content-grid">
     {{ range $posts }}
-    <article class="content-item">
-        {{ if eq .Section "posts" }}
-        <div class="content-meta">
-            <time class="content-date">{{ .Date.Format "02/01/2006" }}</time>
-        </div>
-        {{ end }}
-        <h3 class="content-title">
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </h3>
-        {{ with .Params.description }}
-            <p class="content-excerpt">{{ . }}</p>
-        {{ else }}
-            {{ with .Summary }}
-                <p class="content-excerpt">{{ . | truncate 120 }}</p>
-            {{ end }}
-        {{ end }}
-    </article>
+    {{ partial "post-card.html" . }}
     {{ end }}
-</div>
-{{ else }}
-<p>Nenhum conteúdo encontrado.</p>
-{{ end }}
+  </div>
+  {{ else }}
+  <div class="empty-state">
+    <p>Nenhum conteúdo encontrado.</p>
+  </div>
+  {{ end }}
+</section>
 {{ end }}

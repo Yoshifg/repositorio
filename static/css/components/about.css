@@ -1,0 +1,129 @@
+/* ==========================================================================
+   About Page Profile & Social Links
+   ========================================================================== */
+
+.about-shell {
+  max-width: var(--container-reading);
+  margin: 0 auto;
+}
+
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  margin-bottom: var(--space-8);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile {
+  position: relative;
+  width: 228px;
+  height: 228px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  padding: 3px;
+  margin-bottom: var(--space-5);
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  box-shadow: var(--shadow-md);
+}
+
+.profile img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 3px solid var(--bg-surface);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.about-name {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.about-role {
+  margin: 0 0 var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--text-base);
+}
+
+.about-skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.about-content {
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.social-icon:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent);
+}
+
+.social-icon svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .about-hero {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .profile {
+    width: 184px;
+    height: 184px;
+  }
+
+  .about-content {
+    padding: var(--space-5);
+  }
+}

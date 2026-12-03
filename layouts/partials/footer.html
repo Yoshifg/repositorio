@@ -1,5 +1,12 @@
-<footer>
-    <div class="footer-content">
-        <p>&copy; {{ now.Year }} {{ .Site.Title }}. Todos os direitos reservados.</p>
+<footer class="site-footer">
+  <div class="footer-content">
+    <p class="footer-copy">&copy; {{ now.Year }} {{ .Site.Title }}. Todos os direitos reservados.</p>
+    <div class="footer-links">
+      <a href="{{ "posts/" | relURL }}">Posts</a>
+      <a href="{{ "tags/" | relURL }}">Tags</a>
+      <a href="{{ "about/" | relURL }}">Sobre</a>
+      <a href="https://github.com/Yoshifg" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/yoshiyuki-fugie-8aba96252/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
+  </div>
 </footer>
