@@ -35,7 +35,7 @@
 {{ if $isTagsTaxonomy }}
   {{ if .Pages }}
   <div class="tags-grid">
-    {{ range .Pages }}
+    {{ range .Pages.ByTitle }}
     {{ $tagName := .Title | lower }}
     {{ $tagData := index hugo.Data.tag_descriptions $tagName }}
     {{ $articleCount := len .Pages }}

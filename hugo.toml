@@ -9,10 +9,19 @@ title = 'Repositório Yoshi'
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]
+
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 5
-    ordered = false # Lista não ordenada
+    ordered = false
 
 [caches]
   [caches.images]
